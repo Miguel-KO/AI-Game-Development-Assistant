@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Game Development Assistant</title>
+</head>
+
+<body>
+
+   <h1>Welcome to {{ assistant_name }}</h1>
+
+{% if engines == "Unreal Engine" %}
+    <p>You are working with Unreal Engine!</p>
+
+{% elif engines == "Unity" %}
+    <p>You are working with Unity!</p>
+
+{% else %}
+    <p>Please select a game engine.</p>
+
+{% endif %}
+
+<h2>Supported Game Engines</h2>
+
+<ul>
+    {% for engine in engines %}
+        <li>{{ engine }}</li>
+    {% endfor %}
+</ul>
+</body>
+</html>

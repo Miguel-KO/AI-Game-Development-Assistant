@@ -1,11 +1,17 @@
-from flask import Flask, request
+from flask import Flask, request, render_template
 
 
 app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Welcome to the AI Game Development Assistant!"
+    engines = ["Unity", "Unreal Engine", "Godot", ]
+
+    return render_template(
+    "index.html",
+    assistant_name="KO Game Dev Assistant",
+    engines = engines
+    )
 
 @app.route("/about")
 def about():
