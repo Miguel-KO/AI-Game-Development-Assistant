@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    engines = ["Unity", "Unreal Engine", "Godot", ]
+    engines = ["Unity", "Unreal Engine" ]
 
     return render_template(
     "index.html",
@@ -15,7 +15,7 @@ def home():
 
 @app.route("/about")
 def about():
-    return "This is an AI assistant for Unity and Unreal Engine developers."
+    return render_template("about.html")
 
 @app.route("/chat", methods = ["GET", "POST"])
 def chat():
