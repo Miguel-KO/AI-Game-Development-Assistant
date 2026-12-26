@@ -1,16 +1,62 @@
-
 {% extends "base.html" %}
 
 {% block content %}
 
-    <h2>Welcome to {{ assistant_name }}</h2>
+<section class="chat-area">
 
-    <h3>Supported Game Engines</h3>
+    <!-- Welcome section -->
+    <div class="welcome-section">
 
-    <ul>
-        {% for engine in engines %}
-            <li>{{ engine }}</li>
-        {% endfor %}
-    </ul>
+        <p class="welcome-label">YOUR GAME DEVELOPMENT COMPANION</p>
+
+        <h1>What are we <span>building</span> today?</h1>
+
+        <p>
+            Get help with game mechanics, programming,
+            debugging and development workflows.
+        </p>
+
+    </div>
+
+    <!-- Engine selector -->
+    <div class="engine-selector">
+
+        <label for="engine">SELECT GAME ENGINE</label>
+
+        <select name="engine" id="engine">
+            <option value="Unity">Unity</option>
+            <option value="Unreal Engine">Unreal Engine</option>
+        </select>
+
+    </div>
+
+    <!-- Chat messages -->
+    <div class="chat-window">
+
+        <div class="assistant-message">
+            <p>Hello! I'm KO Game Dev Assistant.</p>
+            <p>What are you working on today?</p>
+        </div>
+
+    </div>
+
+    <!-- Message input -->
+    <form class="chat-form" action="/chat" method="POST">
+
+        <textarea
+            name="message"
+            placeholder="Ask me anything about game development..."
+            required
+        ></textarea>
+
+        <button type="submit">Send ↑</button>
+
+    </form>
+
+    <p class="input-hint">
+        KO STUDIOS · BUILT FOR GAME DEVELOPERS
+    </p>
+
+</section>
 
 {% endblock %}

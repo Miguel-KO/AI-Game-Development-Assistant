@@ -1,29 +1,66 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>KO Game Dev Assistant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-    <header>
-        <h1>KO Game Dev Assistant</h1>
+    <div class="app-container">
 
-        <nav>
-            <a href="/">Home</a>
-            <a href="/about">About</a>
-        </nav>
-    </header>
+        <!-- Sidebar -->
+        <aside class="sidebar">
 
-    <main>
-        {% block content %}
-        {% endblock %}
-    </main>
+            <div class="logo">
+                <h1>KO<span>.</span></h1>
+                <p>STUDIOS</p>
+            </div>
 
-    <footer>
-        <p>KO Studios | AI Game Development Assistant</p>
-    </footer>
+            <button class="new-chat">+ New Chat</button>
+
+            <div class="history">
+                <p class="section-label">RECENT CHATS</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>KO STUDIOS</p>
+                <small>GAME DEVELOPMENT ASSISTANT</small>
+            </div>
+
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="top-bar">
+                <span>KO GAME DEV ASSISTANT</span>
+                <span class="status">● ONLINE</span>
+            </header>
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

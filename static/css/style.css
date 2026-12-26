@@ -1,0 +1,497 @@
+
+/* GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #0b0e10;
+    color: #f5f5f5;
+    font-size: 14px;
+}
+
+/* HEADINGS AND BRANDING */
+h1, h2, h3,
+.logo,
+.top-bar,
+.section-label,
+.welcome-label,
+.engine-selector label {
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.top-bar {
+    font-weight: 600;
+    letter-spacing: 2.5px;
+}
+
+.section-label,
+.welcome-label,
+.engine-selector label {
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* MAIN LAYOUT */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background-color: #101516;
+    border-right: 1px solid #263b35;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-bar {
+    height: 65px;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #263b35;
+    color: #f5f5f5;
+}
+
+.status {
+    color: #42d9a0;
+}
+
+/* CHAT AREA */
+.chat-area {
+    width: 88%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 35px 0 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.welcome-section {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin: 10px 0;
+}
+
+.welcome-section h1 span {
+    color: #42d9a0;
+}
+
+.welcome-section > p:last-child {
+    max-width: 600px;
+    font-size: 13px;
+}
+
+.assistant-message {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.8;
+    border: 1px solid #263b35;
+    border-left: 3px solid #42d9a0;
+    padding: 15px;
+    border-radius: 6px;
+    transition: border-color 0.2s ease;
+}
+
+.assistant-message:hover {
+    border-color: #42d9a0;
+}
+
+/* ENGINE SELECTOR */
+.engine-selector {
+    max-width: 280px;
+    margin-bottom: 20px;
+}
+
+.engine-selector select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    background-color: #101516;
+    color: #f5f5f5;
+    border: 1px solid #263b35;
+    border-radius: 5px;
+}
+
+/* CHAT WINDOW */
+.chat-window {
+    flex: 1;
+    min-height: 300px;
+    position: relative;
+    overflow-y: auto;
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(66, 217, 160, 0.035),
+            transparent 35%
+        ),
+        #101516;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+/* USER MESSAGES */
+.user-message {
+    align-self: flex-end;
+    display: block;
+    background-color: #1b2925;
+    border: 1px solid #42d9a0;
+    color: #f5f5f5;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 15px 0;
+    max-width: 70%;
+    width: fit-content;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* CHAT INPUT */
+.chat-form {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    background-color: #101516;
+    border: 1px solid #263b35;
+    border-radius: 8px;
+    transition: border-color 0.2s ease;
+}
+
+.chat-form:focus-within {
+    border-color: #42d9a0;
+}
+
+.chat-form textarea {
+    flex: 1;
+    min-height: 45px;
+    resize: vertical;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f5f5f5;
+    font-family: 'Inter', sans-serif;
+    padding: 10px;
+}
+
+.chat-form button,
+.new-chat {
+    background-color: #42d9a0;
+    color: #0b0e10;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.chat-form button:hover,
+.new-chat:hover {
+    transform: translateY(-2px);
+}
+
+.input-hint {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #777;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* CHAT WINDOW DETAILS */
+.chat-window::before,
+.chat-window::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+.chat-window::before {
+    top: 0;
+    left: 0;
+    border-top: 2px solid #42d9a0;
+    border-left: 2px solid #42d9a0;
+}
+
+.chat-window::after {
+    bottom: 0;
+    right: 0;
+    border-bottom: 2px solid #42d9a0;
+    border-right: 2px solid #42d9a0;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .sidebar {
+        display: none;
+    }
+
+    .chat-area {
+        width: 92%;
+        padding-top: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 29px;
+    }
+
+    .engine-selector {
+        max-width: 100%;
+    }
+
+    .top-bar {
+        padding: 0 18px;
+    }
+}
+
+
+/* =================================
+   RESPONSIVE FULL-SCREEN LAYOUT
+================================= */
+
+/* Prevent the overall page from scrolling */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Application fills the screen */
+.app-container {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Main content layout */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Top navigation */
+.top-bar {
+    flex-shrink: 0;
+    height: 65px;
+}
+
+/* Chat area takes remaining available height */
+.chat-area {
+    flex: 1;
+    min-height: 0;
+    width: 88%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 25px 0 15px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Welcome section */
+.welcome-section {
+    flex-shrink: 0;
+    margin-bottom: 18px;
+}
+
+.welcome-section h1 {
+    font-size: clamp(26px, 3vw, 34px);
+}
+
+/* Engine selector */
+.engine-selector {
+    flex-shrink: 0;
+    margin-bottom: 15px;
+}
+
+/* Only the chat window scrolls */
+.chat-window {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Keep input visible */
+.chat-form {
+    flex-shrink: 0;
+    margin-top: 12px;
+}
+
+.chat-form textarea {
+    min-height: 42px;
+    max-height: 110px;
+    overflow-y: auto;
+}
+
+.input-hint {
+    flex-shrink: 0;
+    margin: 8px 0 0;
+}
+
+/* =================================
+   TABLETS AND SMALL SCREENS
+================================= */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 190px;
+        min-width: 190px;
+        padding: 20px 14px;
+    }
+
+    .chat-area {
+        width: 92%;
+    }
+}
+
+/* =================================
+   MOBILE DEVICES
+================================= */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .top-bar {
+        height: 55px;
+        padding: 0 16px;
+        font-size: 12px;
+    }
+
+    .chat-area {
+        width: 94%;
+        padding: 16px 0 12px;
+    }
+
+    .welcome-section {
+        margin-bottom: 12px;
+    }
+
+    .welcome-section h1 {
+        font-size: clamp(24px, 7vw, 29px);
+        margin: 6px 0;
+    }
+
+    .welcome-section > p:last-child {
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .welcome-label {
+        font-size: 11px;
+    }
+
+    .engine-selector {
+        width: 100%;
+        max-width: none;
+        margin-bottom: 12px;
+    }
+
+    .chat-window {
+        min-height: 0;
+        padding: 12px;
+    }
+
+    .user-message {
+        max-width: 85%;
+    }
+
+    .assistant-message {
+        max-width: 95%;
+    }
+
+    .chat-form {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .chat-form textarea {
+        font-size: 13px;
+        min-height: 40px;
+    }
+
+    .chat-form button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .input-hint {
+        font-size: 9px;
+    }
+}
+
+/* =================================
+   SHORT SCREENS / LANDSCAPE
+================================= */
+
+@media (max-height: 650px) {
+
+    .chat-area {
+        padding-top: 12px;
+        padding-bottom: 8px;
+    }
+
+    .welcome-section {
+        margin-bottom: 8px;
+    }
+
+    .welcome-section h1 {
+        font-size: 26px;
+        margin: 4px 0;
+    }
+
+    .welcome-section > p:last-child {
+        margin: 4px 0;
+    }
+
+    .engine-selector {
+        margin-bottom: 8px;
+    }
+
+    .chat-form {
+        margin-top: 8px;
+    }
+
+    .input-hint {
+        margin-top: 5px;
+    }
+}
