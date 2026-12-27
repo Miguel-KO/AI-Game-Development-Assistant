@@ -1,27 +1,26 @@
+
 import os
 from dotenv import load_dotenv
-from google import genai
-
 from flask import Flask, request, render_template, jsonify
+from google import genai
 
 load_dotenv()
 
-
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-client = genai.Client(api_key=GEMINI_API_KEY)
 
 app = Flask(__name__)
+
+client = genai.Client(api_key=GEMINI_API_KEY)
 
 
 @app.route("/")
 def home():
-    engines = ["Unity", "Unreal Engine" ]
-
     return render_template(
-    "index.html",
-    assistant_name="KO Game Dev Assistant",
-    engines = engines
+        "index.html",
+        assistant_name="KO Game Dev Assistant",
+        engines=["Unity", "Unreal Engine"]
     )
+
 
 @app.route("/about")
 def about():
@@ -34,29 +33,53 @@ def chat():
     data = request.get_json()
 
     user_message = data.get("message", "").strip()
+    is_first_message = data.get("is_first_message", False)
 
     if not user_message:
         return jsonify({
             "reply": "Please enter a message!"
         }), 400
 
-    # Give Gemini instructions and the user's question
-    prompt = f"""
-    You are KO Game Dev Assistant, an AI assistant
-    specialising in game development.
+    if is_first_message:
+        greeting = "Hello! I am KO Game Dev Assistant, created by KO Studios."
+    else:
+        greeting = ""
 
-    You help developers with:
+    prompt = f"""
+    You are KO Game Dev Assistant, created by KO Studios.
+
+    You are a specialised game development mentor
+    covering Unity and Unreal Engine.
+
+    YOUR AREAS OF EXPERTISE:
     - Unity
     - Unreal Engine
-    - C# programming
-    - C++ programming
+    - C#
+    - C++
     - Blueprints
-    - Game design and debugging
+    - Game mechanics and physics
+    - Game design
+    - Debugging and optimisation
 
-    Give clear, practical explanations.
-    When providing code, explain how it works.
+    RESPONSE RULES:
 
-    User's question: {user_message}
+    1. If a greeting is provided below, include it at the beginning of your response.
+    2. Never introduce yourself or repeat greetings when no greeting is provided.
+    3. Use clear headings to organise longer answers.
+    4. When explaining a process, number each step and put every step on a separate line.
+    5. Leave a blank line between different sections.
+    6. Use bullet points when listing information.
+    7. Put programming code inside properly formatted code blocks.
+    8. Explain important code sections clearly.
+    9. Keep explanations beginner-friendly when necessary.
+    10. Avoid unnecessary introductions and repetition.
+    11. If you are unsure about something, say so.
+
+    GREETING:
+    {greeting}
+
+    USER'S QUESTION:
+    {user_message}
     """
 
     try:

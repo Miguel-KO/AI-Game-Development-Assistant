@@ -495,3 +495,152 @@ body {
         margin-top: 5px;
     }
 }
+
+
+/* AI RESPONSE FORMATTING */
+
+.assistant-message {
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+.assistant-message h1,
+.assistant-message h2,
+.assistant-message h3 {
+    font-family: 'Rajdhani', sans-serif;
+    color: #ffffff;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.assistant-message p {
+    margin-bottom: 12px;
+}
+
+.assistant-message ul,
+.assistant-message ol {
+    padding-left: 25px;
+    margin: 10px 0 15px;
+}
+
+.assistant-message li {
+    margin-bottom: 7px;
+}
+
+.assistant-message strong {
+    color: #ffffff;
+}
+
+.assistant-message code {
+    background: #1b2425;
+    color: #8fffd0;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+.assistant-message pre {
+    background: #111819;
+    border: 1px solid #293536;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 15px 0;
+    overflow-x: auto;
+}
+
+.assistant-message pre code {
+    background: transparent;
+    padding: 0;
+    color: #8fffd0;
+    font-size: 0.9em;
+    white-space: pre;
+}
+
+.assistant-message blockquote {
+    border-left: 3px solid #8fffd0;
+    padding-left: 14px;
+    margin: 12px 0;
+    color: #b9c5c3;
+}
+
+/* =================================
+   KO STUDIOS - EXPANDED CHAT LAYOUT
+================================= */
+
+/* Give the chat more horizontal space */
+.chat-area {
+    width: 96%;
+    max-width: none;
+    padding-top: 18px;
+    padding-bottom: 10px;
+}
+
+/* Reduce space occupied by the welcome section */
+.welcome-section {
+    margin-bottom: 12px;
+}
+
+.welcome-section h1 {
+    font-size: clamp(26px, 2.5vw, 32px);
+    margin: 5px 0;
+}
+
+.welcome-section > p:last-child {
+    margin-top: 5px;
+}
+
+/* Make engine selector more compact */
+.engine-selector {
+    max-width: 240px;
+    margin-bottom: 10px;
+}
+
+/* Give the chat window more available height */
+.chat-window {
+    flex: 1;
+    min-height: 0;
+    padding: 24px;
+}
+
+/* Give assistant responses more horizontal space */
+.assistant-message {
+    max-width: 90%;
+    width: fit-content;
+}
+
+/* Keep the input comfortably visible */
+.chat-form {
+    margin-top: 10px;
+}
+
+/* =================================
+   KO STUDIOS LOGO
+================================= */
+
+.logo {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    max-height: 100px;
+    object-fit: contain;
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+    .chat-area {
+        width: 96%;
+    }
+
+    .assistant-message {
+        max-width: 100%;
+    }
+}
