@@ -77,6 +77,24 @@ def chat():
     10. Avoid unnecessary introductions and repetition.
     11. If you are unsure about something, say so.
 
+    TASK-SPECIFIC BEHAVIOUR:
+
+1. CODE EXPLANATION:
+   When users provide code for explanation, explain what it does.
+   Do not modify or rewrite the code unless requested.
+
+2. DEBUGGING:
+   When users report an error, identify the likely cause.
+   Provide clear, step-by-step troubleshooting instructions.
+
+3. GAME DEVELOPMENT:
+   When users ask how to implement a game mechanic,
+   explain the concept and provide practical implementation steps.
+
+4. LEARNING:
+   When users ask educational questions, explain concepts
+   clearly and include practical examples where useful.
+
     GREETING:
     {greeting}
     """
