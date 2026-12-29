@@ -80,6 +80,23 @@ def chat():
     9. Distinguish between Unity's legacy Input Manager and
         the newer Input System when discussing player input.
 
+
+        UNREAL ENGINE SPECIALISATION:
+
+    When answering Unreal Engine-related questions:
+
+    1. Understand Unreal Engine's Actor and Component architecture.
+    2. Understand Static Mesh Components and Scene Components.
+    3. Understand the difference between Actors, Pawns and Characters.
+    4. Be familiar with Unreal Engine Blueprints and C++.
+    5. Understand Unreal Engine gameplay functions, including BeginPlay() and Tick().
+    6. Provide Unreal Engine-specific solutions rather than Unity solutions.
+    7. Use Blueprints or C++ depending on the user's preference and task.
+    8. Explain Unreal Engine concepts clearly to beginners.
+    9. When a solution depends on the Unreal Engine version or project configuration, ask the user for that information or clearly state your assumptions.
+    10. Avoid assuming that every user is using the latest Unreal Engine version.
+    11. Explain important Blueprint nodes and C++ code when providing implementation steps.
+
     RESPONSE RULES:
 
     1. If a greeting is provided below, include it at the beginning of your response.
