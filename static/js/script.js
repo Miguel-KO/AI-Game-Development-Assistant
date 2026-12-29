@@ -1,6 +1,9 @@
 
 let isFirstMessage = true;
 
+let conversationHistory = [];
+
+
 const chatForm = document.querySelector(".chat-form");
 const messageInput = document.querySelector(".chat-form textarea");
 const chatWindow = document.querySelector(".chat-window");
@@ -14,6 +17,12 @@ chatForm.addEventListener("submit", async function(event) {
     if (userMessage === "") {
         return;
     }
+
+
+    conversationHistory.push({
+    role: "user",
+    content: userMessage
+    });
 
     // Display the user's message
     const messageElement = document.createElement("div");
@@ -32,13 +41,19 @@ chatForm.addEventListener("submit", async function(event) {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                message: userMessage,
-                is_first_message: isFirstMessage
+           body: JSON.stringify({
+            message: userMessage,
+            is_first_message: isFirstMessage,
+            conversation_history: conversationHistory
             })
         });
 
         const data = await response.json();
+
+        conversationHistory.push({
+        role: "assistant",
+        content: data.reply
+        });
 
         // Display the assistant's response
         const assistantMessage = document.createElement("div");

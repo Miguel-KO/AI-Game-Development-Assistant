@@ -3,6 +3,7 @@ import os
 from dotenv import load_dotenv
 from flask import Flask, request, render_template, jsonify
 from google import genai
+from google.genai import types
 
 load_dotenv()
 
@@ -34,6 +35,7 @@ def chat():
 
     user_message = data.get("message", "").strip()
     is_first_message = data.get("is_first_message", False)
+    conversation_history = data.get("conversation_history", [])
 
     if not user_message:
         return jsonify({
@@ -77,15 +79,35 @@ def chat():
 
     GREETING:
     {greeting}
-
-    USER'S QUESTION:
-    {user_message}
     """
+
+    gemini_history = []
+
+    for message in conversation_history:
+
+        role = message["role"]
+
+        if role == "assistant":
+            role = "model"
+
+        gemini_history.append(
+            types.Content(
+                role=role,
+                parts=[
+                    types.Part.from_text(
+                        text=message["content"]
+                    )
+                ]
+            )
+        )
 
     try:
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
-            contents=prompt
+            contents=gemini_history,
+            config=types.GenerateContentConfig(
+                system_instruction=prompt
+            )
         )
 
         return jsonify({
